@@ -1,0 +1,71 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.modal {
+  width: 520px;
+  max-width: 100%;
+  padding: 20px 24px;
+  background-color: white;
+  border-radius: 12px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-close {
+  display: flex;
+  padding: 0;
+  color: var(--grey);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .modal-overlay {
+    align-items: flex-end;
+  }
+
+  .modal {
+    position: relative;
+    padding: 48px 16px 24px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .modal::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    background-color: var(--border);
+    border-radius: 2px;
+    transform: translateX(-50%);
+  }
+
+  .modal-header {
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .modal-close {
+    display: none;
+  }
+}

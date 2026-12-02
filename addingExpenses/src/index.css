@@ -1,10 +1,14 @@
 :root {
   --dark: #1f2933;
   --grey: #6b7580;
+  --grey-2: #9ba1a8;
+  --grey-3: #b0b8bf;
   --blue: #a0ccf8;
+  --primary: #0e33f3;
   --green: #3ebd93;
   --red: #ef4e4e;
   --bg: #dcdfe3;
+  --border: #dcdfe3;
   --row-bg: #fafafb;
 }
 
@@ -18,4 +22,9 @@ body {
   font-family: "Vazirmatn FD", "Vazirmatn", sans-serif;
   color: var(--dark);
   background-color: var(--bg);
+}
+
+button,
+input {
+  font-family: inherit;
 }
