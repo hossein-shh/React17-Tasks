@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-import AddTransactionForm from "./components/AddTransactionForm.jsx";
-import { PlusIcon } from "./components/Icons.jsx";
-import Modal from "./components/Modal.jsx";
-import TransactionTable from "./components/TransactionTable.jsx";
+import AddTransactionForm from "./components/AddTransactionForm/AddTransactionForm.jsx";
+import { PlusIcon } from "./components/Icons/Icons.jsx";
+import Modal from "./components/Modal/Modal.jsx";
+import TransactionTable from "./components/TransactionTable/TransactionTable.jsx";
 import { transactions as initialTransactions } from "./data/transactions.js";
 import "./App.css";
 

@@ -1,9 +1,27 @@
 .form-row {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  align-items: center;
+  align-items: start;
   gap: 16px;
   margin-bottom: 16px;
+}
+
+.form-row > label,
+.form-row > span {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--red);
 }
 
 .form-row input[type="text"],
@@ -21,6 +39,10 @@
 .form-row input[type="number"]:focus {
   outline: none;
   border-color: var(--primary);
+}
+
+.form-row input[aria-invalid="true"] {
+  border-color: var(--red);
 }
 
 .form-row input::placeholder {
@@ -55,7 +77,9 @@
 
 .radio-group {
   display: flex;
+  align-items: center;
   gap: 80px;
+  min-height: 40px;
 }
 
 .radio-group label {

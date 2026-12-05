@@ -1,4 +1,4 @@
-import { CloseIcon } from "./Icons.jsx";
+import { CloseIcon } from "../Icons/Icons.jsx";
 import "./Modal.css";
 
 function Modal({ title, onClose, children }) {

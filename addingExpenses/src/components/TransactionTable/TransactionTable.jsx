@@ -1,9 +1,6 @@
-import { InfoIcon, TrashIcon } from "./Icons.jsx";
+import { formatNumber } from "../../utils/formatNumber.js";
+import { InfoIcon, TrashIcon } from "../Icons/Icons.jsx";
 import "./TransactionTable.css";
-
-function formatNumber(number) {
-  return number.toLocaleString("en-US");
-}
 
 function TransactionTable({ transactions, onDelete }) {
   if (transactions.length === 0) {
