@@ -20,6 +20,9 @@ export default [
     settings: {
       react: { version: "detect" },
     },
+    rules: {
+      "react/prop-types": "off",
+    },
   },
 
   prettier,
