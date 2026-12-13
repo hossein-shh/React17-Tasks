@@ -9,30 +9,36 @@ import { CalendarIcon } from "../Icons/Icons.jsx";
 import "./AddTransactionForm.css";
 
 function AddTransactionForm({ onAdd, onCancel }) {
+  // مقدار فیلدهای فرم
   const [formData, setFormData] = useState({
     date: "",
     amount: "",
     type: "income",
     description: "",
   });
+  // پیام خطای هر فیلد
   const [errors, setErrors] = useState({});
 
+  // به‌روز کردن فیلد تغییرکرده و پاک کردن خطای همان فیلد
   function handleChange(event) {
     const { name, value } = event.target;
     setFormData({ ...formData, [name]: value });
     setErrors({ ...errors, [name]: "" });
   }
 
+  // اعتبارسنجی و ارسال فرم
   function handleSubmit(event) {
     event.preventDefault();
 
     const validationErrors = validateTransaction(formData);
     setErrors(validationErrors);
 
+    // اگر خطایی وجود داشت، تراکنش ثبت نمی‌شود
     if (Object.keys(validationErrors).length > 0) {
       return;
     }
 
+    // ارسال داده‌ها به والد
     onAdd({ ...formData, description: formData.description.trim() });
   }
 

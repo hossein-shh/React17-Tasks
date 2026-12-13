@@ -1,6 +1,7 @@
 export const MAX_AMOUNT = 999999999999999;
-export const MAX_DESCRIPTION_LENGTH = 50;
+export const MAX_DESCRIPTION_LENGTH = 550;
 
+// بررسی تاریخ شمسی با قالب 1404/06/31
 function validateDate(date) {
   const match = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(date);
 
@@ -24,6 +25,7 @@ function validateDate(date) {
   return "";
 }
 
+// بررسی مبلغ
 function validateAmount(amount) {
   if (amount === "") {
     return "مبلغ را وارد کنید";
@@ -36,12 +38,13 @@ function validateAmount(amount) {
   }
 
   if (number > MAX_AMOUNT) {
-    return "مبلغ نباید بیشتر از 12 رقم باشد";
+    return `مبلغ نباید بیشتر از ${String(MAX_AMOUNT).length} رقم باشد`;
   }
 
   return "";
 }
 
+// بررسی توضیحات
 function validateDescription(description) {
   const text = description.trim();
 
@@ -56,6 +59,7 @@ function validateDescription(description) {
   return "";
 }
 
+// بررسی داده‌های فرم
 export function validateTransaction({ date, amount, type, description }) {
   const errors = {};
 
@@ -80,4 +84,30 @@ export function validateTransaction({ date, amount, type, description }) {
   }
 
   return errors;
+}
+
+// بررسی مبلغ ذخیره شده
+function isAmount(value) {
+  return typeof value === "number" && validateAmount(String(value)) === "";
+}
+
+// بررسی تراکنش ذخیره شده
+export function isValidTransaction(item) {
+  if (typeof item !== "object" || item === null) {
+    return false;
+  }
+
+  const { id, date, description, income, expense } = item;
+
+  const isIncome = isAmount(income) && expense === null;
+  const isExpense = isAmount(expense) && income === null;
+
+  return (
+    typeof id === "number" &&
+    typeof date === "string" &&
+    validateDate(date) === "" &&
+    typeof description === "string" &&
+    validateDescription(description) === "" &&
+    (isIncome || isExpense)
+  );
 }

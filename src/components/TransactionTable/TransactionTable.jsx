@@ -3,6 +3,7 @@ import { InfoIcon, TrashIcon } from "../Icons/Icons.jsx";
 import "./TransactionTable.css";
 
 function TransactionTable({ transactions, onDelete }) {
+  // وضعیت وقتی تراکنشی وجود ندارد
   if (transactions.length === 0) {
     return (
       <div className="empty">

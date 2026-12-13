@@ -1,3 +1,4 @@
+// آیکون پلاس (دکمه افزودن)
 export function PlusIcon() {
   return (
     <svg
@@ -17,6 +18,7 @@ export function PlusIcon() {
   );
 }
 
+// آیکون سطل زباله
 export function TrashIcon() {
   return (
     <svg
@@ -37,6 +39,7 @@ export function TrashIcon() {
   );
 }
 
+// آیکون هشدار (حالت خالی)
 export function InfoIcon() {
   return (
     <svg
@@ -56,6 +59,7 @@ export function InfoIcon() {
   );
 }
 
+// آیکون بستن
 export function CloseIcon() {
   return (
     <svg
@@ -74,6 +78,7 @@ export function CloseIcon() {
   );
 }
 
+// آیکون تقویم
 export function CalendarIcon() {
   return (
     <svg
