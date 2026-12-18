@@ -24,7 +24,7 @@ export function TrashIcon() {
     <svg
       width="22"
       height="22"
-      viewBox="0 0 24 24"
+      viewBox="2 2 20 20"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"

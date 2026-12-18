@@ -1,0 +1,40 @@
+/* کارت ۴۰۴ کمی بالاتر از وسط صفحه قرار می‌گیرد (مطابق فیگما) */
+.not-found {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px - 48px - 118px);
+}
+
+.not-found-card {
+  width: 442px;
+  max-width: 100%;
+  margin: 0;
+  padding: 36px 21px;
+  text-align: center;
+}
+
+.not-found-image {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.not-found-text {
+  margin: 24px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+@media (max-width: 639px) {
+  .not-found {
+    min-height: calc(100vh - 64px - 48px - 108px);
+  }
+
+  .not-found-card {
+    padding: 33px 30px;
+  }
+}
