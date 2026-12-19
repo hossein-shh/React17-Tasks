@@ -1,5 +1,5 @@
 :root {
-  --dark: #1f2933;
+  --dark: #242d35;
   --grey: #6b7580;
   --grey-2: #9ba1a8;
   --grey-3: #b0b8bf;
@@ -9,7 +9,7 @@
   --red: #ef4e4e;
   --bg: #dcdfe3;
   --border: #dcdfe3;
-  --row-bg: #fafafb;
+  --row-bg: #fbfbfc;
 }
 
 * {
@@ -18,7 +18,6 @@
 
 body {
   margin: 0;
-  padding: 16px;
   font-family: "Vazirmatn FD", "Vazirmatn", sans-serif;
   color: var(--dark);
   background-color: var(--bg);
@@ -27,4 +26,25 @@ body {
 button,
 input {
   font-family: inherit;
+}
+
+/* کارت سفید مشترک بین همه صفحات */
+.card {
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 36px 24px;
+  background-color: white;
+  border-radius: 20px;
+}
+
+/* کارت داشبورد */
+.dashboard-card {
+  min-height: 120px;
+  padding: 36px 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
 }
