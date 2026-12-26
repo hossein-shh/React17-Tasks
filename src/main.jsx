@@ -5,12 +5,9 @@ import "vazirmatn/misc/Farsi-Digits/Vazirmatn-FD-font-face.css";
 import "./index.css";
 
 import App from "./App.jsx";
-import TransactionProvider from "./context/TransactionProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <TransactionProvider>
-      <App />
-    </TransactionProvider>
+    <App />
   </StrictMode>,
 );
