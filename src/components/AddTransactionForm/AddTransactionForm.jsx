@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 
+import { TransactionContext } from "../../context/TransactionContext.js";
+import { ADD_TRANSACTION } from "../../context/transactionReducer.js";
 import {
   MAX_AMOUNT,
   MAX_DESCRIPTION_LENGTH,
@@ -8,7 +10,10 @@ import {
 import { CalendarIcon } from "../Icons/Icons.jsx";
 import "./AddTransactionForm.css";
 
-function AddTransactionForm({ onAdd, onCancel }) {
+function AddTransactionForm({ onClose }) {
+  // دسترسی مستقیم به dispatch
+  const { dispatch } = useContext(TransactionContext);
+
   // مقدار فیلدهای فرم
   const [formData, setFormData] = useState({
     date: "",
@@ -38,8 +43,21 @@ function AddTransactionForm({ onAdd, onCancel }) {
       return;
     }
 
-    // ارسال داده‌ها به والد
-    onAdd({ ...formData, description: formData.description.trim() });
+    // ساخت تراکنش جدید و ارسال اکشن افزودن
+    const amount = Number(formData.amount);
+
+    dispatch({
+      type: ADD_TRANSACTION,
+      payload: {
+        id: Date.now(),
+        date: formData.date,
+        description: formData.description.trim(),
+        income: formData.type === "income" ? amount : null,
+        expense: formData.type === "expense" ? amount : null,
+      },
+    });
+
+    onClose();
   }
 
   return (
@@ -142,7 +160,7 @@ function AddTransactionForm({ onAdd, onCancel }) {
       </div>
 
       <div className="form-actions">
-        <button type="button" className="cancel-button" onClick={onCancel}>
+        <button type="button" className="cancel-button" onClick={onClose}>
           انصراف
         </button>
 

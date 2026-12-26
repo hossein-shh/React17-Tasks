@@ -1,26 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import AddTransactionForm from "../../components/AddTransactionForm/AddTransactionForm.jsx";
 import { PlusIcon } from "../../components/Icons/Icons.jsx";
 import Modal from "../../components/Modal/Modal.jsx";
 import TransactionTable from "../../components/TransactionTable/TransactionTable.jsx";
-import { loadTransactions, saveTransactions } from "../../utils/storage.js";
 import "./ExpensesPage.css";
 
 function ExpensesPage() {
-  // لیست تراکنش ها و وضعیت باز بودن مودال
-  const [transactions, setTransactions] = useState(loadTransactions);
+  // فقط وضعیت باز بودن مودال اینجا نگهداری می شود
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // ذخیره بعد تغییر لیست
-  useEffect(() => {
-    saveTransactions(transactions);
-  }, [transactions]);
-
-  // مرتب سازی نزولی بر اساس تاریخ
-  const sortedTransactions = [...transactions].sort((a, b) =>
-    b.date.localeCompare(a.date),
-  );
 
   function openModal() {
     setIsModalOpen(true);
@@ -28,27 +16,6 @@ function ExpensesPage() {
 
   function closeModal() {
     setIsModalOpen(false);
-  }
-
-  // ساخت تراکنش جدید و افزودن آن به لیست
-  function handleAddTransaction(formData) {
-    const amount = Number(formData.amount);
-
-    const newTransaction = {
-      id: Date.now(),
-      date: formData.date,
-      description: formData.description,
-      income: formData.type === "income" ? amount : null,
-      expense: formData.type === "expense" ? amount : null,
-    };
-
-    setTransactions([...transactions, newTransaction]);
-    closeModal();
-  }
-
-  // حذف تراکنش با شناسه
-  function handleDeleteTransaction(id) {
-    setTransactions(transactions.filter((item) => item.id !== id));
   }
 
   return (
@@ -62,17 +29,11 @@ function ExpensesPage() {
         </button>
       </div>
 
-      <TransactionTable
-        transactions={sortedTransactions}
-        onDelete={handleDeleteTransaction}
-      />
+      <TransactionTable />
 
       {isModalOpen && (
         <Modal title="افزودن تراکنش" onClose={closeModal}>
-          <AddTransactionForm
-            onAdd={handleAddTransaction}
-            onCancel={closeModal}
-          />
+          <AddTransactionForm onClose={closeModal} />
         </Modal>
       )}
     </div>
