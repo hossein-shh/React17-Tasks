@@ -1,8 +1,18 @@
+import { useContext } from "react";
+
+import { TransactionContext } from "../../context/TransactionContext.js";
+import { DELETE_TRANSACTION } from "../../context/transactionReducer.js";
 import { formatNumber } from "../../utils/formatNumber.js";
 import { InfoIcon, TrashIcon } from "../Icons/Icons.jsx";
 import "./TransactionTable.css";
 
-function TransactionTable({ transactions, onDelete }) {
+function TransactionTable() {
+  // دسترسی مستقیم به لیست تراکنش ها و dispatch
+  const { state, dispatch } = useContext(TransactionContext);
+
+  // مرتب سازی نزولی بر اساس تاریخ
+  const transactions = [...state].sort((a, b) => b.date.localeCompare(a.date));
+
   // وضعیت وقتی تراکنشی وجود ندارد
   if (transactions.length === 0) {
     return (
@@ -53,7 +63,9 @@ function TransactionTable({ transactions, onDelete }) {
             <td className="actions">
               <button
                 className="delete-button"
-                onClick={() => onDelete(item.id)}
+                onClick={() =>
+                  dispatch({ type: DELETE_TRANSACTION, payload: item.id })
+                }
                 aria-label="حذف"
               >
                 <TrashIcon />
