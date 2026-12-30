@@ -1,0 +1,113 @@
+.dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.month-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--grey);
+}
+
+.month-filter select {
+  height: 40px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--dark);
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background-color: var(--row-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: var(--grey);
+}
+
+.summary-value {
+  font-size: 22px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.summary-unit {
+  font-size: 12px;
+  color: var(--grey-2);
+}
+
+.positive {
+  color: var(--green);
+}
+
+.negative {
+  color: var(--red);
+}
+
+.minus {
+  margin-inline-start: 2px;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.chart-section {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.chart-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chart-box {
+  width: 100%;
+  height: 280px;
+  font-size: 13px;
+  direction: ltr;
+}
+
+@media (max-width: 720px) {
+  .dashboard-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .summary-cards,
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* حالت خالی داشبورد کوتاه تر از جدول است */
+.dashboard-card .empty {
+  min-height: 320px;
+}

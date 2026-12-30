@@ -26,7 +26,7 @@ function App() {
             <Route path="/expenses" element={<ExpensesPage />} />
           </Route>
 
-          {/* صفحه ۴۰۴ بیرون از پرووایدر است و به کانتکست دسترسی ندارد */}
+          {/* صفحه ۴۰۴ بیرون از Provider است و به context دسترسی ندارد */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
