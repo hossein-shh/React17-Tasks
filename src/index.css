@@ -48,3 +48,12 @@ input {
   font-size: 20px;
   font-weight: 600;
 }
+
+/* نمایش موقت هنگام بارگذاری تنبل صفحهٔ داشبورد */
+.page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--grey);
+}

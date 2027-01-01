@@ -15,6 +15,11 @@
   border-radius: 12px;
 }
 
+/* فوکوس برنامه‌ای روی خود جعبهٔ مودال، حاشیهٔ اضافه نشان داده نشود */
+.modal:focus {
+  outline: none;
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
