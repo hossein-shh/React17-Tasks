@@ -42,8 +42,18 @@ function MonthlyBarChart({ data }) {
             contentStyle={{ direction: "rtl", borderRadius: 8 }}
           />
           <Legend formatter={(name) => NAMES[name]} />
-          <Bar dataKey="income" fill="var(--green)" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="expense" fill="var(--red)" radius={[4, 4, 0, 0]} />
+          <Bar
+            dataKey="income"
+            fill="var(--green)"
+            radius={[4, 4, 0, 0]}
+            maxBarSize={48}
+          />
+          <Bar
+            dataKey="expense"
+            fill="var(--red)"
+            radius={[4, 4, 0, 0]}
+            maxBarSize={48}
+          />
         </BarChart>
       </ResponsiveContainer>
     </div>

@@ -1,4 +1,4 @@
-import { useCallback, useContext, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import MonthlyBarChart from "../../components/Dashboard/MonthlyBarChart.jsx";
 import ShareChart from "../../components/Dashboard/ShareChart.jsx";
@@ -25,13 +25,31 @@ function DashboardPage() {
   const monthlyData = useMemo(() => getMonthlyData(state), [state]);
 
   // اگر ماه انتخاب شده دیگر تراکنشی نداشته باشد (مثلا بعد از حذف) به همه ماه ها برمی گردیم
-  const activeMonth = monthKeys.includes(selectedMonth)
-    ? selectedMonth
-    : ALL_MONTHS;
+  const activeMonth =
+    selectedMonth !== ALL_MONTHS && monthKeys.includes(selectedMonth)
+      ? selectedMonth
+      : ALL_MONTHS;
+
+  // مقدار state انتخاب ماه را هم با مقدار فعال هماهنگ می کنیم تا بعدا
+  // با اضافه شدن تراکنش جدید در آن ماه، فیلتر به طور ناخواسته عوض نشود
+  useEffect(() => {
+    if (selectedMonth !== activeMonth) {
+      setSelectedMonth(activeMonth);
+    }
+  }, [selectedMonth, activeMonth]);
 
   const summary = useMemo(
     () => summarize(filterByMonth(state, activeMonth)),
     [state, activeMonth],
+  );
+
+  // داده نمودار میله ای: با انتخاب یک ماه فقط همان ماه نمایش داده می شود
+  const chartData = useMemo(
+    () =>
+      activeMonth === ALL_MONTHS
+        ? monthlyData
+        : monthlyData.filter((item) => item.monthKey === activeMonth),
+    [monthlyData, activeMonth],
   );
 
   const handleMonthChange = useCallback((event) => {
@@ -74,11 +92,21 @@ function DashboardPage() {
       <div className="charts">
         <section className="chart-section">
           <h3 className="chart-title">درآمد و هزینهٔ ماهانه</h3>
-          <MonthlyBarChart data={monthlyData} />
+          <p className="chart-hint">
+            {activeMonth === ALL_MONTHS
+              ? "روند همهٔ ماه‌ها"
+              : `فقط ${getMonthLabel(activeMonth)}`}
+          </p>
+          <MonthlyBarChart data={chartData} />
         </section>
 
         <section className="chart-section">
           <h3 className="chart-title">سهم درآمد و هزینه</h3>
+          <p className="chart-hint">
+            {activeMonth === ALL_MONTHS
+              ? "بر اساس همهٔ ماه‌ها"
+              : `بر اساس ${getMonthLabel(activeMonth)}`}
+          </p>
           {summary.income + summary.expense > 0 && (
             <ShareChart income={summary.income} expense={summary.expense} />
           )}

@@ -83,9 +83,15 @@
 }
 
 .chart-title {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
   font-size: 16px;
   font-weight: 600;
+}
+
+.chart-hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--grey);
 }
 
 .chart-box {

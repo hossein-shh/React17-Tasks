@@ -4,7 +4,6 @@ import { TransactionContext } from "../../context/TransactionContext.js";
 import { ADD_TRANSACTION } from "../../context/transactionReducer.js";
 import {
   MAX_AMOUNT,
-  MAX_DESCRIPTION_LENGTH,
   validateTransaction,
 } from "../../utils/validateTransaction.js";
 import { CalendarIcon } from "../Icons/Icons.jsx";
@@ -61,7 +60,8 @@ function AddTransactionForm({ onClose }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    // noValidate: اعتبارسنجی سفارشی فارسی به جای پیام‌های بومی مرورگر انجام شود
+    <form onSubmit={handleSubmit} noValidate>
       <div className="form-row">
         <label htmlFor="date">تاریخ</label>
 
@@ -77,12 +77,17 @@ function AddTransactionForm({ onClose }) {
               value={formData.date}
               onChange={handleChange}
               aria-invalid={Boolean(errors.date)}
+              aria-describedby={errors.date ? "date-error" : undefined}
               required
             />
             <CalendarIcon />
           </div>
 
-          {errors.date && <p className="form-error">{errors.date}</p>}
+          {errors.date && (
+            <p id="date-error" className="form-error" role="alert">
+              {errors.date}
+            </p>
+          )}
         </div>
       </div>
 
@@ -99,10 +104,15 @@ function AddTransactionForm({ onClose }) {
             value={formData.amount}
             onChange={handleChange}
             aria-invalid={Boolean(errors.amount)}
+            aria-describedby={errors.amount ? "amount-error" : undefined}
             required
           />
 
-          {errors.amount && <p className="form-error">{errors.amount}</p>}
+          {errors.amount && (
+            <p id="amount-error" className="form-error" role="alert">
+              {errors.amount}
+            </p>
+          )}
         </div>
       </div>
 
@@ -134,7 +144,11 @@ function AddTransactionForm({ onClose }) {
             </label>
           </div>
 
-          {errors.type && <p className="form-error">{errors.type}</p>}
+          {errors.type && (
+            <p id="type-error" className="form-error" role="alert">
+              {errors.type}
+            </p>
+          )}
         </div>
       </div>
 
@@ -146,15 +160,19 @@ function AddTransactionForm({ onClose }) {
             id="description"
             name="description"
             type="text"
-            maxLength={MAX_DESCRIPTION_LENGTH}
             value={formData.description}
             onChange={handleChange}
             aria-invalid={Boolean(errors.description)}
+            aria-describedby={
+              errors.description ? "description-error" : undefined
+            }
             required
           />
 
           {errors.description && (
-            <p className="form-error">{errors.description}</p>
+            <p id="description-error" className="form-error" role="alert">
+              {errors.description}
+            </p>
           )}
         </div>
       </div>
